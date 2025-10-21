@@ -1,0 +1,171 @@
+
+<img alt="MAIN UI-BLANK" src="https://github.com/user-attachments/assets/4a4f5ad7-9f91-4928-8c7e-c53ead2d09a9" align="right" height=500px>
+
+**Location:** &nbsp; `Properties ▶ Camera Data (Green Icon) ▶ Auto CutSmart`.  
+
+This panel contains all the main camera splitting controls for the addon.
+
+<br clear="right">
+
+# Core Operation Panel
+
+This panel contains the primary controls to run and monitor the jump cut process.
+
+<img alt="MAIN UI- Camera Split Button" src="https://github.com/user-attachments/assets/96d38ee4-590d-4f21-9ed7-9b671d0944c5" align="right" width="50%">
+
+### **Split Animation of: [Camera Name]**
+This is the main button to start the process. When clicked, the addon will analyze the animation, create two new cameras, and add markers to your timeline.
+
+> [!NOTE]
+> This button is disabled if the selected object isn't an animated camera.
+
+<br clear="right">
+
+<img alt="MAIN UI-PROGRESS" src="https://github.com/user-attachments/assets/7a5346a8-16fb-4d8f-aaa6-45838a1ba5ca" align="right" width="50%">
+
+### **Progress Bar**
+Shows the progress of the operation. 
+> [!TIP]
+> 🛑 **You can press `Esc` key to cancel.**
+
+<br clear="right">
+<br>
+
+<img alt="MAIN UI-COMPLETE" src="https://github.com/user-attachments/assets/2e6a97a2-8bdb-4a8b-8641-8e49445dea24" align="right" width="50%">
+
+### **Results**
+After the process is complete, this area shows how many jump cuts were detected.
+
+<br clear="right">
+
+---
+
+# Jump Cut Detection Sensitivity
+
+<img alt="MAIN UI-THRESHOLDS main" src="https://github.com/user-attachments/assets/c028a024-51dd-468f-869b-03eb2858768f" align="right" width="50%">
+
+This section contains the most important settings for jump cut detection. These values determine how much the camera must move or change before the addon registers a "jump cut."
+
+### Location
+<ul>
+The minimum distance the camera must move.
+</ul>
+
+### Rotation
+<ul>
+The minimum angle the camera must rotate.
+</ul>
+
+### Lens
+<ul>
+The minimum change in focal length.
+</ul>
+
+### Ortho Scale
+<ul>
+The minimum change for orthographic cameras.
+</ul>
+
+## ⚠️ Common Issues with Thresholds
+
+**If the addon misses a jump cut:**  
+<ul>
+Your thresholds are likely <strong>too high</strong>.
+<br>
+<strong>Decrease</strong> the relevant threshold slightly.
+</ul>
+
+**If the addon splits at undesirable movement (false positive):**
+<ul>
+Your thresholds are likely <strong>too low</strong>, making the addon too sensitive.
+<br>
+<strong>Increase</strong> the relevant threshold slightly.
+</ul>
+
+> [!TIP]
+> Enable `Jump Detection Debug Output` to see the per-frame difference values. This will help you find the optimal thresholds more quickly, without trial and error. See [Find Thresholds Fast](./6\)-Practical-Tips-&-Troubleshooting#find-thresholds-fast) for details.
+<br clear="right">
+
+## Advanced Camera Thresholds
+
+<img alt="MAIN UI-THRESHOLDS more camera thresholds" src="https://github.com/user-attachments/assets/f476b57d-a2f5-45b0-acb7-56b0ad304ec4" align="right" width="50%">
+
+This sub-panel contains threshold values for less common, highly specialized camera properties. You can generally ignore these unless you're working with complex sensor shifts or lens distortions.
+
+### Shift X / Shift Y:
+<ul>
+Thresholds for film back shifting (sensor offset).
+</ul>
+
+### Sensor Width / Height:
+<ul>
+Thresholds for changes in camera sensor dimensions.
+</ul>
+
+### Fisheye / Panorama Fields:
+<ul>
+Thresholds for <strong>Panoramic</strong> or <strong>Fisheye</strong> perspective camera types, including FOV, Lens, and Polynomial Coefficients.
+</ul>
+
+<br clear="right">
+
+---
+
+# Duplicated Camera Naming
+
+<img alt="MAIN UI-NAMING" src="https://github.com/user-attachments/assets/c5518dfa-4658-4dc3-aaee-511556522863" align="right" width="50%">
+
+This section controls how the two new cameras are named.
+
+
+### Custom Camera Name Prefix
+<ul>
+Sets a base name for the new cameras (e.g., <code>Shot.</code>). 
+<br>
+If left blank, the original camera's name will be used as the prefix.
+</ul>
+
+### Suffix Type
+<ul>
+Choose the style used to differentiate the two duplicate cameras:
+<br>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong>- Number: </strong> <code>.1</code> <code>.2</code>
+<br>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong>- Letter: </strong> <code>.A</code> <code>.B</code>
+</ul>
+
+<br clear="right">
+
+# Interactive F-Curve Decimation
+
+<img alt="MAIN UI-DECIMATION (blank)" src="https://github.com/user-attachments/assets/c4ecb854-6bc4-41e6-832e-c1ae1a299223" align="right" width="50%">
+
+This tool simplifies the animation curves for the new cameras, making your project file smaller and easier to edit.
+
+> [!IMPORTANT]
+> ⚠️ This panel is only available if `Keep Bake Frames` is enabled in the addon preferences. See [Keep Bake Frames](./5\)-Add-on-Preferences#keep-bake-frames) for details.
+
+<br clear="right">
+
+<img alt="MAIN UI-DECIMATION (filled)" src="https://github.com/user-attachments/assets/a46b0741-cfb4-42c6-88a9-c3a4c80ef5d2" align="right" width="50%">
+
+### Add Decimate Step
+Adds a new simplification step. You can simplify by:
+
+<ul>
+<strong>- By Ratio: </strong> 
+<ul>Removes a percentage of keyframes. For example, a factor of 0.5 removes 50% of keyframes. </ul>
+
+<br>
+
+<strong>- By Error Margin: </strong> 
+<ul>Removes keyframes if the resulting simplified curve deviates from the original motion by more than the specified error margin.</ul>
+</ul>
+
+<br clear="right">
+
+---
+
+Previous Page: ← [Quick Start Guide](./2\)-Quick-Start-Guide)
+
+Next Page: → [Custom Render Panel](./4\)-Custom-Render-Panel)
