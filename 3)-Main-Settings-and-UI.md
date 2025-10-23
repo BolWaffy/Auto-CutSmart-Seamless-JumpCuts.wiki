@@ -61,11 +61,6 @@ The minimum angle the camera must rotate.
 The minimum change in focal length.
 </ul>
 
-### Ortho Scale
-<ul>
-The minimum change for orthographic cameras.
-</ul>
-
 ## ⚠️ Common Issues with Thresholds
 
 **If the addon misses a jump cut:**  
