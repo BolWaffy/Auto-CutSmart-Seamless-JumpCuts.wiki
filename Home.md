@@ -27,7 +27,8 @@ New to Auto CutSmart? Start with the **Quick Start Guide** to get up and running
 
 2. [Quick Start Guide](./2\)-Quick-Start-Guide)
 
-You can also watch the [Full Walkthrough Tutorial on YouTube](https://youtu.be/0FEZ09vCKDM?si=F6G-guGot9T_jbJC).
+<!-- You can also watch the [Full Walkthrough Tutorial on YouTube](https://youtu.be/0FEZ09vCKDM?si=F6G-guGot9T_jbJC). -->
+
 
 ## 🧠 **How It Works**
 
