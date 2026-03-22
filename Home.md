@@ -1,17 +1,12 @@
 <img alt="Banner Pannel" src="https://github.com/user-attachments/assets/c049a2bf-c858-4696-aace-7b3110f2ed67" />
 
-<img alt="Blender Icon Text" src="https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white" height=27px>
+<img alt="Blender Icon Text" src="https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white" height="27px">
 
 ---
 
+# 📖 Welcome to the Auto CutSmart Wiki!
 
-# 📷 **Auto CutSmart – Seamless Jump Cuts Addon**
-
-## ✨ What is Auto CutSmart?
-
-**Auto CutSmart** is a **free Blender addon** that fixes the ugly motion blur you get during a "jump cut" (when a camera instantly moves to a new position).
-
-Instead of a blurry mess, the addon splits your animation across two cameras. This simple trick ensures Blender calculates the motion blur correctly, giving you a clean, seamless transition between shots.
+**Auto CutSmart** is a Blender workflow addon designed to automatically fix motion blur streaks on camera jump cuts. It saves you from having to manually manage dozens of cameras and timeline markers, letting you focus on your animation.
 
 | Harsh Artifact (Before) | Seamless Cut (After) |
 | :---: | :---: |
@@ -19,44 +14,21 @@ Instead of a blurry mess, the addon splits your animation across two cameras. Th
 
 ---
 
-## 🚀 **Getting Started**
+## 🚀 Getting Started
 
-New to Auto CutSmart? Start with the **Quick Start Guide** to get up and running in minutes.
+New to Auto CutSmart? Follow these steps to get your first clean camera cut working in minutes:
 
-1. [Installation](./1\)-Installation)
+1. **[Installation Guide](./1\)-Installation)** - Learn how to install and enable the addon in Blender.
+2. **[Quick Start Guide](./2\)-Quick-Start-Guide)** - A step-by-step walkthrough of your first automated camera split.
+3. **[Custom Render Guide](./4\)-Custom-Render-Panel)** - Learn how to use the Custom Render Panel.
 
-2. [Quick Start Guide](./2\)-Quick-Start-Guide)
-
-<!-- You can also watch the [Full Walkthrough Tutorial on YouTube](https://youtu.be/0FEZ09vCKDM?si=F6G-guGot9T_jbJC). -->
-
-
-## 🧠 **How It Works**
-
-The addon automates three main steps:
-
-1.  **Detects Jumps:** It scans your animation to find frames where the camera moves or rotates more than a certain amount.
-2.  **Splits Animation:** It duplicates your camera (into "Camera A" and "Camera B") and divides the animation between them.
-3.  **Switches Cameras:** It adds markers to your timeline that automatically switch between Camera A and Camera B at the exact moment of the cut. This creates a clean, motion-blur-free transition.
+<!-- 🎥 Prefer video? Watch the [Full Walkthrough Tutorial on YouTube](link-here). -->
 
 ---
 
-## 💖 Support the Project
+## 💖 Support & Feedback
 
-This addon is developed by **BolWaffy**. Your feedback and support are what keep development going!
+This tool is made possible by community support. 
 
-### 💡 **Feedback & Issues**
-* **Report a Bug / Suggest a Feature:** Use the official [GitHub Issue Tracker](https://github.com/BolWaffy/Automatic-Camera-Jump-Cut-Splitter/issues/new/choose).
-
-### ☕ **Direct Support**
-If Auto CutSmart saves you time, consider supporting continued development with a small contribution.
-
-**Contribute on Buy Me a Coffee**  
-<a href="https://buymeacoffee.com/bolwaffy" target="_blank">
-  <img alt="Buy Me A Coffee" src="https://cdn.buymeacoffee.com/buttons/v2/arial-yellow.png" align="top" height="41px">
-</a>
-
-**Leave a tip on Gumroad**  
-<a href="https://bolwaffy.gumroad.com/l/AutoCutSmart-SeamlessJumpCuts" target="_blank">
-  <img alt="Leave a tip on Gumroad" src="https://github.com/user-attachments/assets/8e5494f9-282d-4812-b1bf-9df70997d693" align="top" height="41px">
-</a>
-
+* 🐛 **Having issues?** Please report them on the [GitHub Issue Tracker](https://github.com/BolWaffy/Automatic-Camera-Jump-Cut-Splitter/issues).
+* ☕ **Want to say thanks?** Consider supporting me on <a href="https://buymeacoffee.com/bolwaffy" target="_blank">Buy Me a Coffee</a> or leaving a tip on the <a href="https://bolwaffy.gumroad.com/l/AutoCutSmart-SeamlessJumpCuts" target="_blank">Gumroad page</a>!
