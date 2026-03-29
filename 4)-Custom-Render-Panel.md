@@ -2,21 +2,21 @@
 
 **Location:** &nbsp; `Properties ‣ Render Properties ‣ Auto CutSmart - Render Tool`.  
 
-This tool is primarily designed for **Cycles** users who have enabled the `Set Scene Motionblur Keyframes` feature. However, for **Eevee** users, the `Render Only Specific Frames` feature can still be useful. See **"When to use it"** under [Render Only Specific Frames](#-render-only-specific-frames) for more details.
+This tool is primarily designed for **Cycles** users who have enabled the `Set Scene Motionblur Keyframes` feature. However, for **Eevee** users, the `Render Only Specific Frames` feature remains useful. 
 
+See **"When to use it"** under [Render Only Specific Frames](#-render-only-specific-frames) for more details.
 
 <br clear="right">
 
-
 ***
+
+# Why is This Tool Needed?
 
 <img alt="Compare with Viewport" src="https://github.com/user-attachments/assets/2fc1b2a4-580d-49b1-9583-b6bb46c8efef" align="right" width=50%>
 
-### Why is This Tool Needed?
-
 When you render an animation in Cycles, Blender checks the motion blur settings only once at the start. It ignores any changes that happen mid-animation, which can lead to motion blur artifacts at jump cuts.
 
-The **Auto CutSmart - Render Tool** forces Cycles to re-check the motion blur settings for each jump cut frame, ensuring a clean, artifact-free render.
+The **Auto CutSmart - Render Tool** forces Cycles to recheck the motion blur settings for each jump-cut frame, ensuring a clean, artifact-free render.
 
 <img alt="RENDER - Output Tab (File Format List)" src="https://github.com/user-attachments/assets/ade5c05f-5ac8-456c-9165-640bd317176d" align="right" width=25%>
 
@@ -62,7 +62,7 @@ A one-click solution that renders the entire project in two passes: first the ju
 > [!WARNING]
 > **Overwrite Behavior Notice:** 
 > <br>
-> When using `Render Full Animation` with the `Overwrite` option enabled in Blender's **Output Properties**, the tool behaves differently from a standard Blender render. Before the second pass begins, the addon will first delete all rendered files within the scene’s frame range (except for the jump cut frames). This cleanup is done as a single preemptive step, not frame-by-frame.
+> When using `Render Full Animation` with the `Overwrite` option enabled in Blender's **Output Properties**, the tool behaves differently from a standard Blender render. Before the second pass begins, the addon will first delete all rendered files within the scene's frame range (except for the jump cut frames). This cleanup is done as a single preemptive step, not frame-by-frame.
 
 
 ***
@@ -77,8 +77,10 @@ This section manages the list of specific jump cut frames.
 <ul>
 <strong>Generate List from Camera Markers:</strong>
 <ul>Automatically detects all jump cut markers on your timeline and adds the corresponding frames to the list.</ul>
+<br>
 <strong>Frame List:</strong>
 <ul>View, edit, add, or remove frames from the list manually.</ul>
+<br>
 <strong>Add Current Frame:</strong>
 <ul>Adds the current scene frame to the list.</ul>
 </ul>
@@ -91,6 +93,8 @@ This feature allows you to quickly import/export frames to/from the frame list u
 
 * **CSV Data:** Paste a comma-separated list of frames (e.g., `10, 25, 50-60`) to quickly add them to the list.
 * **Import/Export Buttons:** Use these to populate the frame list from the text field or vice-versa.
+
+<br>
 
 <img alt="RENDER - Markers   FrameList" src="https://github.com/user-attachments/assets/a3e1056a-90fb-4f0b-bf31-fdcb28fb3b12" align="top">
 
@@ -106,7 +110,7 @@ This feature allows you to quickly import/export frames to/from the frame list u
 | Run **Auto CutSmart** as usual. | Run the main **Auto CutSmart** from the Camera Properties panel. |
 | Go to the **Render Tool Panel**. | Go to the **Render** tab, expand the **Auto CutSmart \- Render Tool** panel. |
 | **Generate the Frame List**. | Click the `Generate List from Camera Markers` button. |
-| **Render the Full Animation**. | Click `Render Full Animation` button. |
+| **Render the Full Animation**. | Click the `Render Full Animation` button. |
 
 ---
 
