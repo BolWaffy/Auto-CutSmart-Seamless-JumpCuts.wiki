@@ -1,17 +1,18 @@
-<img alt="Preferences-BLANK" src="https://github.com/user-attachments/assets/4f9b78c5-f387-4867-805a-26663c514c50" align="right" width="50%">
+<img alt="Preferences-BLANK" src="https://github.com/user-attachments/assets/7ba169c5-0b87-4de1-8eae-cee4dd9f43a5" align="right" width="50%">
 
-**Location:** &nbsp; `Edit ‣ Preferences ‣ Add-ons ‣ Auto CutSmart – Seamless JumpCuts`
 
-Here, you can control the addon's global settings and performance.
+**Location:** &nbsp; `Edit ‣ Preferences ‣ Add-ons ‣ Auto CutSmart - Seamless JumpCuts`
+
+Here, you can control the addon's global settings, adjust UI elements, and manage performance profiles.
 
 <br clear="right">
 
 ---
 # Misc Options Tab:
 
-<img alt="Preferences-Misc BLANK" src="https://github.com/user-attachments/assets/28c6e350-983e-4b8d-86ae-02193a343c76" align="right" width="50%">
+<img alt="Preferences-Misc BLANK" src="https://github.com/user-attachments/assets/a3e64199-62f4-415c-8bd6-d0baac96663f" align="right" width="50%">
 
-The **MISC** tab covers the add-on’s core functionality, scene interaction, and progress bar learning options.
+The **MISC** tab covers the add-on's core functionality, scene interaction, and progress bar learning options.
 
 <br clear="right">
 
@@ -93,6 +94,7 @@ The add-on learns from past runs to make the progress bar more accurate.
 
 <img alt="Preferences-Misc BUFFER" src="https://github.com/user-attachments/assets/42c6c0b4-84bf-4641-bf3e-49399bd1f8fc" align="right" width="50%">
 
+
 The add-on processes your animation in small chunks to prevent Blender from freezing or crashing.<br>
 See [The 10-Stage Process](./7\)-How-The-Split-Works#the-10-stage-process) for further information about **buffering**.
 
@@ -109,6 +111,26 @@ Controls the size of these chunks, determined by various factors such as frames,
 
 ---
 
+# Inspector Dashboard Tab:
+
+<img alt="Preferences-Inspector Dashboard BLANK" src="https://github.com/user-attachments/assets/4e630d6d-f8ab-4171-a59e-04391c6a2eea" align="right" width="50%">
+
+The **INSPECTOR DASHBOARD** tab allows you to customize the visual data bar and behavior of the **Threshold Inspector** (located in the Camera Properties). 
+
+### Text Position:
+<ul>Choose where the numbers (Camera Movement vs. Threshold Limit) appear next to the visual data bar: <strong>Inline</strong>, <strong>Above</strong>, or <strong>Below</strong>.</ul>
+
+### Visual Bar Mode:
+<ul>Changes how the data bar graphs your camera's movement: <br><br>
+<strong>- Standard (0 to Threshold):</strong> The bar fills up left-to-right until it hits the threshold limit. <br><br>
+<strong>- Fixed Range:</strong> The bar represents a set number scale (e.g., 0 to 10), and the threshold limit moves inside it. <br><br>
+<strong>- Percentage Split:</strong> The threshold limit stays locked in the middle of the UI (e.g., at 60%). The left side shows safe movement, and any overflow goes to the right side.</ul>
+
+### Quick Key Margin:
+<ul>When you click the "Split Here" or "Ignore" buttons, the add-on adds a tiny extra buffer to the new threshold to make sure the cut works perfectly. This setting controls the size of that buffer (e.g., a 5% margin ensures the new limit safely clears the frame's exact movement).</ul>
+
+---
+
 # Debug Options Tab
 The **DEBUG** tab contains settings for verbose logging, error management, and tools useful for development and troubleshooting.
 
@@ -116,9 +138,6 @@ The **DEBUG** tab contains settings for verbose logging, error management, and t
 
 <img alt="Preferences-Debug BLANK" src="https://github.com/user-attachments/assets/8130dcbd-4151-4302-bc02-09b94ea780f2" align="right" width="50%">
 
-### Enable Jump Detection Debug Output:
-<ul>Prints detailed information about the jump detection process to the console. This is very useful for finding the best threshold values. <br>
-See <a href="./6)-Practical-Tips-&-Troubleshooting#find-thresholds-fast">Find Thresholds Fast</a> for more information.</ul>
 
 ### FATAL Error Reporting:
 <ul>If the add-on crashes, a window will prompt you to submit a bug report to the add-on's GitHub issue tracker. <br>
@@ -135,13 +154,14 @@ See <a href="./8)-Appendix-Developer-&-Debug#sending-diagnostic-reports">Sending
 
 <ul>Choose where to display the debug information.</ul>
 
-* **Info Panel _(recommended)_:** &nbsp; Logs appear in Blender’s Info Editor.
-* **Console:** &nbsp; Logs appear in the system’s console window.
-> [!TIP]
-> The **Info Panel** is recommended for most users. The logs will appear in Blender’s Info Editor (found under the Scripting interface).
+* **Info Panel:** &nbsp; Logs appear in Blender's Info Editor.
+* **Console: _(recommended)_** &nbsp; Logs appear in the system's console window.
 
 ### Reprint Stored Logs:
-<ul>Reprints the logs stored from the start of the last <strong>camera split</strong> operation.</ul>
+<ul>Reprints the logs stored from the start of the last <strong>camera split</strong> operation based on your Verbosity Levels.</ul>
+
+> [!NOTE]
+> See [Developer Secret Mode](./8\)-Appendix-Developer-&-Debug#developer-secret-mode) for more information of Debug Logging
 
 ---
 
