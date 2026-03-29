@@ -1,5 +1,5 @@
 
-<img alt="MAIN UI-BLANK" src="https://github.com/user-attachments/assets/4a4f5ad7-9f91-4928-8c7e-c53ead2d09a9" align="right" height=500px>
+<img alt="MAIN UI-BLANK" src="https://github.com/user-attachments/assets/78719a18-206a-43ae-a0d5-f79f3971b891" align="right" height=500px>
 
 **Location:** &nbsp; `Properties ▶ Camera Data (Green Icon) ▶ Auto CutSmart`.  
 
@@ -9,42 +9,47 @@ This panel contains all the main camera splitting controls for the addon.
 
 # Core Operation Panel
 
-This panel contains the primary controls to run and monitor the jump cut process.
+This panel contains the primary controls for running and monitoring the jump cut process.
 
-<img alt="MAIN UI- Camera Split Button" src="https://github.com/user-attachments/assets/96d38ee4-590d-4f21-9ed7-9b671d0944c5" align="right" width="50%">
+<img alt="MAIN UI- Camera Split Button" src="https://github.com/user-attachments/assets/1d4e8aa8-870c-4751-9d21-55eb99d3e982" align="right" width="50%">
 
 ### **Split Animation of: [Camera Name]**
-This is the main button to start the process. When clicked, the addon will analyze the animation, create two new cameras, and add markers to your timeline.
+<ul>This is the main button to start the process. When clicked, the addon will analyze the animation, create two new cameras, and add markers to your timeline.</ul>
+
 
 > [!NOTE]
 > This button is disabled if the selected object isn't an animated camera.
 
 <br clear="right">
 
-<img alt="MAIN UI-PROGRESS" src="https://github.com/user-attachments/assets/7a5346a8-16fb-4d8f-aaa6-45838a1ba5ca" align="right" width="50%">
+<img alt="MAIN UI-PROGRESS" src="https://github.com/user-attachments/assets/ab70fefd-538b-4136-afd8-3dc3e05f4fdc" align="right" width="50%">
 
 ### **Progress Bar**
-Shows the progress of the operation. 
+<ul>Shows the progress of the operation. 
+<br>
+It will display what current stage step it's currently on, what substep it's on, the current progress completion, and the estimated time left.</ul>
+
 > [!TIP]
-> 🛑 **You can press `Esc` key to cancel.**
+> 🛑 **You can press the `Esc` key to cancel.**
 
 <br clear="right">
 <br>
 
-<img alt="MAIN UI-COMPLETE" src="https://github.com/user-attachments/assets/2e6a97a2-8bdb-4a8b-8641-8e49445dea24" align="right" width="50%">
+<img alt="MAIN UI-COMPLETE" src="https://github.com/user-attachments/assets/248cfc17-4ed8-4f87-b56c-387cfbc74b57" align="right" width="50%">
 
 ### **Results**
-After the process is complete, this area shows how many jump cuts were detected.
+<ul>After the process is complete, this area shows the number of jump cuts detected.</ul>
 
 <br clear="right">
 
 ---
 
-# Jump Cut Detection Sensitivity
+# Jump Cut Detection Dashboard
 
-<img alt="MAIN UI-THRESHOLDS main" src="https://github.com/user-attachments/assets/c028a024-51dd-468f-869b-03eb2858768f" align="right" width="50%">
+<img alt="MAIN UI-THRESHOLDS main" src="https://github.com/user-attachments/assets/25204513-c5a4-4ed3-87ba-9b3249b73d85" align="right" width="50%">
 
-This section contains the most important settings for jump cut detection. These values determine how much the camera must move or change before the addon registers a "jump cut."
+This section contains the most important settings for jump cut detection, alongside the Threshold Inspector. These values determine how much the camera must move or change before the addon registers a "jump cut."
+
 
 ### Location
 <ul>
@@ -61,29 +66,54 @@ The minimum angle the camera must rotate.
 The minimum change in focal length.
 </ul>
 
-## ⚠️ Common Issues with Thresholds
+## 🔍 Threshold Inspector
 
-**If the addon misses a jump cut:**  
-<ul>
-Your thresholds are likely <strong>too high</strong>.
-<br>
-<strong>Decrease</strong> the relevant threshold slightly.
-</ul>
+<img alt="MAIN UI-THRESHOLD INSPECTOR" src="https://github.com/user-attachments/assets/3e0521e9-8036-4488-bd9c-c9c0dc1f5855" align="right" width="50%">
 
-**If the addon splits at undesirable movement (false positive):**
-<ul>
-Your thresholds are likely <strong>too low</strong>, making the addon too sensitive.
-<br>
-<strong>Increase</strong> the relevant threshold slightly.
-</ul>
+The Threshold Inspector is a built-in tool that shows you exactly what your camera is doing frame-by-frame. It takes all the guesswork out of finding the perfect threshold settings.
+
+### Results Count
+<ul>Displays the total number of evaluation frames found during the analysis.</ul>
+
+### Sync
+<ul>Matches the selected frame in the frame list below to the current scene's frame.</ul>
+
+### Show Jump Markers (Visual Only)
+<ul>Shows (Ghost) markers as red lines in your Timeline and Dope Sheet so you can preview where cuts will happen <i>before</i> running the split operation.</ul>
+
+### Filter
+<ul>Filters the frame list below to show <strong>All Frames</strong>, only the detected <strong>Jumps</strong>, or only the <strong>Safe Frames</strong>.</ul>
+
+### Frame List
+<ul>Displays the evaluated frames. The left side shows the frame number. The right side tells you <i>why</i> a cut was triggered (e.g., "Location", "Rotation") or simply displays "Values within threshold" if the movement was safe.</ul>
+
+### Run Analysis
+<ul>Scans the camera's animation and populates the Frame List.</ul>
+
+### Clear Results
+<ul> Clears the Frame List.</ul>
+
+### Visual Data Card
+<ul>When you click any frame in the list, a detailed visual card appears.<br><br>
+<strong>- Jump to Frame (Arrow Button): </strong> <ul>Changes the scene's frame to this frame.</ul><br>
+<strong>- ASCII Bar:</strong> <ul>A dynamic data bar that graphs the camera's movement <i>(Difference)</i> against the threshold limit, showing you what properties were evaluated and their relation to the threshold limits.</ul></ul>
+
+### Quick Action Keyframe Buttons
+<ul>These buttons let you instantly fix false cuts or missed cuts with one click. <br><br>
+<strong>- Split Here (Keyframe Jump):</strong> Forces a jump cut on this frame by automatically lowering your threshold limit.<br>
+<strong>- Ignore (Keyframe Safe):</strong> Prevents a jump cut on this frame by automatically raising your threshold limit.</ul>
+
+<br clear="right">
+
 
 > [!TIP]
-> Enable `Jump Detection Debug Output` to see the per-frame difference values. This will help you find the optimal thresholds more quickly, without trial and error. See [Find Thresholds Fast](./6\)-Practical-Tips-&-Troubleshooting#find-thresholds-fast) for details.
+> To learn how to use this tool effectively, see [Find Thresholds Fast](./6\)-Practical-Tips-&-Troubleshooting#find-thresholds-fast).
+
 <br clear="right">
 
 ## Advanced Camera Thresholds
 
-<img alt="MAIN UI-THRESHOLDS more camera thresholds" src="https://github.com/user-attachments/assets/f476b57d-a2f5-45b0-acb7-56b0ad304ec4" align="right" width="50%">
+<img alt="MAIN UI-THRESHOLDS more camera thresholds" src="https://github.com/user-attachments/assets/b042eaec-b11e-4c13-beb2-a2fe7f650211" align="right" width="50%">
 
 This sub-panel contains threshold values for less common, highly specialized camera properties. You can generally ignore these unless you're working with complex sensor shifts or lens distortions.
 
@@ -112,7 +142,6 @@ Thresholds for <strong>Panoramic</strong> or <strong>Fisheye</strong> perspectiv
 
 This section controls how the two new cameras are named.
 
-
 ### Custom Camera Name Prefix
 <ul>
 Sets a base name for the new cameras (e.g., <code>Shot.</code>). 
@@ -130,6 +159,8 @@ Choose the style used to differentiate the two duplicate cameras:
 </ul>
 
 <br clear="right">
+
+---
 
 # Interactive F-Curve Decimation
 
