@@ -5,13 +5,13 @@ Here are solutions to common problems you might encounter.
 
 **Problem:** The add-on is splitting at the wrong moments or missing cuts.
 
-**Solution:** Adjust the `Jump Cut Detection Sensitivity` in the [Main Settings UI](./3\)-Main-Settings-and-UI#jump-cut-detection-sensitivity).
+**Solution:** Use the 'Threshold Inspector' to visualize exactly what the addon sees.
 
-* **Too many jumps?** **Increase** the `Location` and/or `Rotation` thresholds slightly.
-* **Missed jumps?** **Decrease** the thresholds slightly.
+* **Too many jumps?** Open the Inspector, find a frame that falsely split, and click the **Ignore (Keyframe Safe)** button to automatically raise the threshold.
+* **Missed jumps?** Open the Inspector, find the frame that was missed, and click the **Split Here (Keyframe Jump)** button to automatically lower the threshold.
 
 > [!TIP]
-> **Pro-Tip:** Use the `Jump Detection Debug Output` in the [Add-on Preferences](./5\)-Add-on-Preferences#enable-jump-detection-debug-output) to find the exact values you need. See the [Find Thresholds Fast](./6\)-Practical-Tips-&-Troubleshooting#find-thresholds-fast) section below.
+> **Pro-Tip:** See the [Find Thresholds Fast](./6\)-Practical-Tips-&-Troubleshooting#find-thresholds-fast) section below for a detailed walkthrough of the Dashboard.
 
 ## 2. Blender Freezes or Crashes During Operation
 
@@ -70,36 +70,31 @@ Here are solutions to common problems you might encounter.
 
 ## Find Thresholds Fast
 
-This is the best way to find the perfect threshold values for the camera split operation.
+This is the easiest way to find perfect threshold values without guessing. The **Threshold Inspector** graphs your camera's movement and lets you fix cuts with a single click.
 
-### Step:
+1. **Open the Inspector:** Go to the `Jump Cut Detection Dashboard` in the main Add-on panel and expand `Threshold Inspector`.
+2. **Run Analysis:** Click the `Run Analysis` button. The add-on will scan your camera's animation and list every major camera movement.
+3. **Review the Cuts:** Scroll through the list. A red icon means it will be cut. A green icon means it is safe.
+4. **Use Quick Actions:** Click a frame in the list to open its **Visual Data Card**.
+   * If the add-on missed a jump cut, click **Split Here**. It automatically adjusts the settings to force a cut.
+   * If the add-on cut at the wrong time (a false positive), click **Ignore**. It automatically adjusts the settings to prevent a cut.
 
-1.  Go to the `Add-ons Preferences > DEBUG Options`.
-2.  Enable `Enable Jump Detection Debug Output`.
-3.  Set the `Log Print Method` to **Info Panel**
-4.  Run the split operation.
-5.  Open the **Info Editor** (in the _Scripting_ workspace). You will see a detailed log of every evaluated frame, including the exact `Location` and `Rotation` difference.
-6.  Use these values to set your thresholds.
-
-You can also click `Reprint Stored Logs` in the preferences to see the log from the last run again.
-
-### Interpreting Debug Output:
-
-The reprinted logs will show all the evaluated keyframes. The leading symbols will tell you if the evaluated keyframe was considered a Jump frame or not:
-
-| Symbol Pattern | Interpretation |
+| Symbol | Interpretation |
 | :---- | :---- |
-| `■ == [Frame: #] == ■` | Keyframe is considered a **Jump frame**. |
-| `○ xx [Frame: #] xx ○` | Keyframe is considered **NOT** a Jump Frame. |
+| ![jumps icon](https://github.com/user-attachments/assets/9b861801-c5ae-47a0-a557-797d17baa56d) | Keyframe is considered a **Jump frame**. |
+| ![safe icon](https://github.com/user-attachments/assets/f09d881a-366f-47bb-aa1e-07c426ca91a9) | Keyframe is considered **NOT** a Jump Frame. |
 
-#### Example Log Output:  
-***System Console:** (may look different depending on Operating System)*
+### How Quick Actions Work:
+The `Split Here` and `Ignore` buttons do the math for you. They automatically calculate the exact threshold needed for that specific frame and save it as a keyframe. This lets your thresholds adapt dynamically, for example, using high sensitivity during an action sequence and low sensitivity during a slow pan.
 
-| System Console | Info Editor |
-| ----- | ----- |
-| ![System Output](https://github.com/user-attachments/assets/b4ee182f-244a-46ba-ab48-72d8bbe8c063) | <img alt="Info Editor Output" src="https://github.com/user-attachments/assets/ab5b39b6-f8fa-4716-a282-cbf1480127da" align="top" style="vertical-align: top;"> |
+> [!TIP]
+> Enable `Ghost Markers` (the small ghost icon above the list) to draw red lines in your Timeline and Dope Sheet. These update in real-time as you click "Split Here" or "Ignore", letting you preview exactly where your cuts will happen *before* running the full operation.
+
+![timeline ghosts](https://github.com/user-attachments/assets/ea2e672d-5f53-49e9-93d3-899abdba0ff0)
 
 
+> [!TIP]
+> Enable `Sync to Timeline` in the Inspector. Now, whenever you scrub through your scene's timeline, the selected frame in the Inspector will automatically jump to match it.
 
 ## Other Tips
 
@@ -107,7 +102,7 @@ The reprinted logs will show all the evaluated keyframes. The leading symbols wi
 <ul>It's always a good idea to save your project before running the add-on.</ul>
 
 **Animate your thresholds:**
-<ul>You can keyframe the threshold values if you need different sensitivities for different parts of your animation. It's recommended to set the keyframe interpolation to <strong>Constant</strong>.</ul>
+<ul>You can keyframe the threshold values manually if you need different sensitivities for different parts of your animation. (Note: Using the Quick Action buttons in the Inspector will do this for you automatically using <i>Constant</i> interpolation).</ul>
 
 ---
 Previous Page: ← [Add-on Preferences](./5\)-Add-on-Preferences)
